@@ -15,3 +15,4 @@ wandb/
 .DS_Store
 *.log
 .eggs/
+.venv/
