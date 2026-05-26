@@ -1,0 +1,108 @@
+# Phase 0 experiment config for RTX 4090 (24GB VRAM)
+# Optimized for: 5 agents × ~100M params
+
+experiment:
+  name: phase0-proof-of-concept
+  seed: 42
+  device: cuda
+  output_dir: ./output/phase0
+  log_interval: 10
+  save_interval: 500
+
+model:
+  hidden_size: 512
+  num_layers: 8
+  num_heads: 8
+  max_seq_len: 512
+  ff_multiplier: 4
+  dropout: 0.1
+  early_exit_layers: [4, 6]
+  confidence_threshold: 0.9
+
+  # Small variant for faster iteration
+  # hidden_size: 384
+  # num_layers: 6
+  # num_heads: 6
+  # max_seq_len: 384
+
+dataset:
+  problems_per_domain: 2000
+  batch_size: 8
+  max_length: 512
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+mentor_student:
+  max_iterations: 3
+  divergence_threshold: 0.3
+  success_threshold: 0.8
+  use_targeted_correction: true
+  divergence_weight: 0.5
+
+contradiction:
+  threshold: 0.3
+  train_epochs: 5
+  batch_size: 32
+
+curiosity:
+  uncertainty_decay: 0.95
+  uncertainty_boost: 0.2
+  explore_threshold: 0.4
+
+consolidation:
+  trigger_interactions: 200
+  trigger_contradictions: 10
+  replay_ratio: 0.3
+  abstraction_threshold: 0.6
+  pruning_age: 500
+
+training:
+  learning_rate: 3.0e-4
+  weight_decay: 0.01
+  lora_r: 16
+  lora_alpha: 32
+
+  # Phase 0 experiment structure:
+  # 1. Warm-up: Train specialists on their domains individually
+  # 2. Mentor-student: Generalist teaches specialists
+  # 3. Consolidation: Merge learnings
+  # 4. Evaluate: Cross-domain benchmark
+
+  warmup_steps: 500
+  mentor_student_steps: 1000
+  consolidation_cycles: 5
+  eval_interval: 100
+
+domains:
+  - arithmetic
+  - algebra
+  - geometry
+  - probability
+
+agents:
+  mentor:
+    domain: general
+    name: mentor-generalist
+  specialists:
+    - name: arithmetic-specialist
+      domain: arithmetic
+    - name: algebra-specialist
+      domain: algebra
+    - name: geometry-specialist
+      domain: geometry
+    - name: probability-specialist
+      domain: probability
+
+# Controls over learning
+grounding:
+  anchor_truths:
+    arithmetic:
+      - "1 + 1 = 2"
+      - "area = width × height"
+    algebra:
+      - "quadratic formula: x = (-b ± sqrt(b² - 4ac)) / 2a"
+    geometry:
+      - "sum of angles in triangle = 180°"
+    probability:
+      - "probability is always between 0 and 1"
