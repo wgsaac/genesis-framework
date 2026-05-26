@@ -35,7 +35,7 @@ Human intelligence works because the learning loop never stops:
 ### 0.3 Assumptions & Constraints
 
 1. **No oracle feedback.** The system does not assume access to ground-truth labels for everything it does. It must learn to detect its own errors.
-2. **Compute is real.** The system must run on hardware that exists today. This implementation targets a single RTX 4090 (24GB VRAM).
+2. **Compute is real.** The system must run on hardware that exists today. This implementation targets a laptop RTX 4090 (16GB VRAM).
 3. **Models are transformer-based.** We build on the existing infrastructure of attention-based architectures. The framework describes a meta-architecture that wraps them.
 4. **External reality exists.** Internal consistency is not enough. The system must have pathways to incorporate external correction.
 
@@ -388,7 +388,7 @@ reach a given capability decreases per generation.
 
 ## 6. Compute Budget Model
 
-### Per-Agent Costs (100M param model, RTX 4090 / 24GB):
+### Per-Agent Costs (60M param model, laptop RTX 4090 / 16GB):
 | Operation | VRAM | Time (approx.) |
 |---|---|---|
 | Inference (single forward pass) | ~2 GB | ~5-10ms |
@@ -397,12 +397,12 @@ reach a given capability decreases per generation.
 | Contradiction Detection (per pair) | ~3 GB | ~10ms |
 
 ### Society-Level Costs (5 agents, Phase 0):
-- Total VRAM: ~10-12 GB (fits on 4090)
+- Total VRAM: ~6-8 GB (fits on laptop 4090)
 - Continuous operation: sustainable
 - Consolidation: every ~500 interactions, takes ~1-2 minutes
 
 ### Rough Scaling:
-- Phase 0: 5 agents × ~100M params = fits on RTX 4090
+- Phase 0: 5 agents × ~60M params = fits on laptop RTX 4090
 - Phase 2: 20 agents × ~100M params = needs batching / scheduling
 - Phase 4: 50 agents × ~200M params = needs multi-GPU or careful orchestration
 

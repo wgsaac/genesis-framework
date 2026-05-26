@@ -11,7 +11,7 @@ import torch
 import yaml
 from tqdm import tqdm
 
-from genesis.model import GenesisConfig, get_rtx4090_config, count_parameters
+from genesis.model import GenesisConfig, get_laptop4090_config, count_parameters
 from genesis.dataset import create_domain_datasets, get_dataloader, GenesisTokenizer, DomainSplitDataset, MathProblem, DOMAINS
 from genesis.agent import GenesisAgent, AgentConfig
 from genesis.mentor_student import MentorStudentLoop, MentorStudentConfig, DivergenceModel

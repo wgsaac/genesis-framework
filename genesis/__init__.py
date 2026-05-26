@@ -1,4 +1,4 @@
-from genesis.model import GenesisTransformer, GenesisConfig
+from genesis.model import GenesisTransformer, GenesisConfig, get_laptop4090_config
 from genesis.dataset import DomainSplitDataset, create_domain_datasets
 from genesis.agent import GenesisAgent
 from genesis.mentor_student import MentorStudentLoop

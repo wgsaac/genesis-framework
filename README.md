@@ -2,7 +2,7 @@
 
 A self-improving cognitive architecture for AI. Phase 0: validating the core hypothesis that mentor-student learning + contradiction detection + consolidation produces measurable improvement over static training.
 
-**Target hardware:** RTX 4090 (24GB VRAM)
+**Target hardware:** Laptop RTX 4090 (16GB VRAM)
 
 ## Quick Start
 
@@ -51,7 +51,7 @@ model:
 
 dataset:
   problems_per_domain: 2000  # scale up for better results
-  batch_size: 8              # fits on 4090 with 512-dim model
+  batch_size: 8              # fits on laptop 4090 with 512-dim model
 
 training:
   warmup_steps: 500
@@ -83,7 +83,7 @@ genesis-framework.md     # Full architectural specification (v0.2)
 
 - Python 3.10+
 - PyTorch 2.1+
-- CUDA-capable GPU (RTX 4090 recommended, works with any CUDA GPU or CPU)
+- CUDA-capable GPU (laptop RTX 4090 recommended, works with any CUDA GPU or CPU)
 - ~10-12 GB VRAM for full experiment with 5 agents
 - `pip install -e .` installs all dependencies
 
